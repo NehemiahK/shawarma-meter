@@ -3,7 +3,7 @@ import { fetchMeter, FULL_SCALE, clamp } from './meter.js';
 const SVG_NS = 'http://www.w3.org/2000/svg';
 const CX = 410;
 const CY = 462;
-const R_OUT = 322;
+const R_OUT = 330;
 const R_IN = 248;
 const R_MARKER = 298; // where the white arrow rides on the band
 const REFRESH_MS = 60 * 60 * 1000; // once an hour
