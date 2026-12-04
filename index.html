@@ -20,55 +20,30 @@
     <svg id="gauge" viewBox="0 0 820 500" role="img" aria-labelledby="gauge-title">
       <title id="gauge-title">Shawarma-meter gauge</title>
       <defs>
-        <linearGradient id="g-meat" x1="0" y1="0" x2="1" y2="0">
-          <stop offset="0%" stop-color="#4e2410"/>
-          <stop offset="18%" stop-color="#7d3d1b"/>
-          <stop offset="42%" stop-color="#b86a33"/>
-          <stop offset="62%" stop-color="#d08b4a"/>
-          <stop offset="84%" stop-color="#8d4720"/>
-          <stop offset="100%" stop-color="#4a2210"/>
+        <linearGradient id="g-bread" x1="0" y1="0" x2="1" y2="0">
+          <stop offset="0%" stop-color="#d9a868"/>
+          <stop offset="38%" stop-color="#f0cd99"/>
+          <stop offset="72%" stop-color="#e5bd85"/>
+          <stop offset="100%" stop-color="#c9975a"/>
         </linearGradient>
-        <linearGradient id="g-char" x1="0" y1="0" x2="1" y2="0">
-          <stop offset="0%" stop-color="#2d1407" stop-opacity="0.55"/>
-          <stop offset="45%" stop-color="#2d1407" stop-opacity="0"/>
-          <stop offset="100%" stop-color="#1d0d05" stop-opacity="0.5"/>
+        <linearGradient id="g-paper" x1="0" y1="0" x2="1" y2="0">
+          <stop offset="0%" stop-color="#e7dfd0"/>
+          <stop offset="35%" stop-color="#fdfaf3"/>
+          <stop offset="75%" stop-color="#f4eee1"/>
+          <stop offset="100%" stop-color="#ded5c4"/>
         </linearGradient>
-        <linearGradient id="g-rod" x1="0" y1="0" x2="1" y2="0">
-          <stop offset="0%" stop-color="#4a525c"/>
-          <stop offset="40%" stop-color="#cdd7e2"/>
-          <stop offset="72%" stop-color="#7d8792"/>
-          <stop offset="100%" stop-color="#3f464f"/>
-        </linearGradient>
-        <linearGradient id="g-plate" x1="0" y1="0" x2="1" y2="0">
-          <stop offset="0%" stop-color="#58616b"/>
-          <stop offset="35%" stop-color="#aeb8c3"/>
-          <stop offset="70%" stop-color="#737d88"/>
-          <stop offset="100%" stop-color="#454c55"/>
-        </linearGradient>
-        <linearGradient id="g-steel" x1="0" y1="0" x2="1" y2="0">
-          <stop offset="0%" stop-color="#2f343a"/>
-          <stop offset="28%" stop-color="#737c86"/>
-          <stop offset="60%" stop-color="#4d545c"/>
-          <stop offset="100%" stop-color="#262b30"/>
-        </linearGradient>
-        <linearGradient id="g-element" x1="0" y1="0" x2="0" y2="1">
-          <stop offset="0%" stop-color="#ffcc63"/>
-          <stop offset="35%" stop-color="#f5812f"/>
-          <stop offset="75%" stop-color="#d2411f"/>
-          <stop offset="100%" stop-color="#7d2412"/>
-        </linearGradient>
-        <radialGradient id="g-heat" cx="0.5" cy="0.5" r="0.5">
-          <stop offset="0%" stop-color="#ff9a3c" stop-opacity="0.5"/>
-          <stop offset="100%" stop-color="#ff9a3c" stop-opacity="0"/>
+        <radialGradient id="g-warm" cx="0.5" cy="0.5" r="0.5">
+          <stop offset="0%" stop-color="#f0a33c" stop-opacity="0.16"/>
+          <stop offset="100%" stop-color="#f0a33c" stop-opacity="0"/>
         </radialGradient>
         <filter id="f-drop" x="-60%" y="-60%" width="220%" height="220%">
-          <feDropShadow dx="0" dy="10" stdDeviation="13" flood-color="#000" flood-opacity="0.6"/>
+          <feDropShadow dx="0" dy="10" stdDeviation="13" flood-color="#000" flood-opacity="0.55"/>
         </filter>
         <filter id="f-pin" x="-80%" y="-80%" width="260%" height="260%">
           <feDropShadow dx="0" dy="3" stdDeviation="3.5" flood-color="#000" flood-opacity="0.65"/>
         </filter>
-        <filter id="f-glow" x="-120%" y="-120%" width="340%" height="340%">
-          <feGaussianBlur stdDeviation="14"/>
+        <filter id="f-soft" x="-120%" y="-120%" width="340%" height="340%">
+          <feGaussianBlur stdDeviation="9"/>
         </filter>
       </defs>
 
@@ -76,90 +51,71 @@
       <g id="dial"></g>
 
       <!-- the shawarma, sitting in the middle of the dial -->
-      <g id="shawarma" transform="translate(392 458)">
-        <ellipse cx="6" cy="2" rx="88" ry="14" fill="#000" opacity="0.5" filter="url(#f-glow)"/>
-
-        <!-- broiler panel -->
-        <ellipse cx="96" cy="-112" rx="74" ry="108" fill="url(#g-heat)"/>
-        <g filter="url(#f-drop)">
-          <rect x="74" y="-202" width="44" height="186" rx="11" fill="url(#g-steel)"/>
-          <rect x="80" y="-194" width="32" height="170" rx="6" fill="#140b06"/>
-          <rect x="83.5" y="-188" width="7" height="158" rx="3.5" fill="url(#g-element)"/>
-          <rect x="92.5" y="-188" width="7" height="158" rx="3.5" fill="url(#g-element)"/>
-          <rect x="101.5" y="-188" width="7" height="158" rx="3.5" fill="url(#g-element)"/>
-          <rect x="74" y="-202" width="44" height="186" rx="11" fill="none" stroke="#8b939d" stroke-width="1.6" opacity="0.7"/>
-          <rect x="68" y="-20" width="56" height="10" rx="5" fill="#333a41"/>
-          <rect x="68" y="-22" width="56" height="10" rx="5" fill="url(#g-steel)"/>
-        </g>
+      <g id="shawarma" transform="translate(410 472) scale(0.575)">
+        <ellipse cx="0" cy="-200" rx="150" ry="190" fill="url(#g-warm)"/>
+        <ellipse cx="4" cy="4" rx="62" ry="13" fill="#000" opacity="0.4" filter="url(#f-soft)"/>
 
         <g filter="url(#f-drop)">
-          <!-- spit -->
-          <rect x="-4.5" y="-236" width="9" height="222" rx="4.5" fill="url(#g-rod)"/>
-          <circle cx="0" cy="-240" r="9.5" fill="url(#g-rod)"/>
-
-          <!-- vegetables threaded on top -->
-          <ellipse cx="0" cy="-219" rx="25" ry="8" fill="#dccbb0"/>
-          <ellipse cx="0" cy="-222" rx="25" ry="8" fill="#f6ecd9"/>
-          <ellipse cx="0" cy="-222" rx="15" ry="4.6" fill="none" stroke="#d6c3a4" stroke-width="1.6"/>
-          <ellipse cx="0" cy="-210" rx="20" ry="12.5" fill="#be2d1d"/>
-          <ellipse cx="-7" cy="-214" rx="8.5" ry="4.6" fill="#e8705c" opacity="0.45"/>
-
-          <!-- the stack -->
-          <path d="M 0 -205
-                   C 26 -204 44 -196 47 -182
-                   C 49 -168 47 -156 45 -142
-                   C 43 -126 41 -110 38 -94
-                   C 35 -78 32 -62 28 -48
-                   C 25 -38 22 -31 18 -26
-                   L -18 -26
-                   C -22 -31 -25 -38 -28 -48
-                   C -32 -62 -35 -78 -38 -94
-                   C -41 -110 -43 -126 -45 -142
-                   C -47 -156 -49 -168 -47 -182
-                   C -44 -196 -26 -204 0 -205 Z" fill="url(#g-meat)"/>
-
-          <!-- layer seams: thin, drooping, tightening toward the bottom -->
-          <g fill="none" stroke="#451f0c" stroke-width="1.6" opacity="0.38" stroke-linecap="round">
-            <path d="M -45 -168 C -22 -160 22 -161 45 -169"/>
-            <path d="M -44 -146 C -21 -138 21 -139 44 -147"/>
-            <path d="M -42 -124 C -20 -116 20 -117 42 -125"/>
-            <path d="M -39 -102 C -18 -94 18 -95 39 -103"/>
-            <path d="M -35 -80 C -16 -72 16 -73 35 -81"/>
-            <path d="M -30 -58 C -14 -51 14 -52 30 -59"/>
-            <path d="M -24 -38 C -11 -32 11 -33 24 -39"/>
+          <!-- steam -->
+          <g fill="none" stroke="#f4e6d2" stroke-width="5" stroke-linecap="round" opacity="0.38">
+            <path d="M -30 -396 c -9 -13 9 -21 0 -34"/>
+            <path d="M 26 -404 c -8 -12 8 -19 0 -30"/>
           </g>
 
-          <!-- carved notches down the lit edge -->
-          <g fill="#3a1909" opacity="0.38">
-            <path d="M 46 -170 q -9 6 -3 12 q 9 -5 3 -12 Z"/>
-            <path d="M 43 -128 q -9 6 -3 12 q 9 -5 3 -12 Z"/>
-            <path d="M 36 -86 q -8 6 -3 11 q 8 -5 3 -11 Z"/>
-            <path d="M 28 -50 q -8 5 -3 10 q 8 -4 3 -10 Z"/>
+          <!-- the laffa -->
+          <path d="M -76 -330 C -84 -240 -62 -140 -44 -60 C -38 -22 -14 -6 0 -6
+                   C 14 -6 38 -22 44 -60 C 62 -140 84 -240 76 -330 Z"
+                fill="url(#g-bread)" stroke="#6b4423" stroke-width="5" stroke-linejoin="round"/>
+          <g fill="#c9975a" opacity="0.5">
+            <ellipse cx="-44" cy="-272" rx="9" ry="6" transform="rotate(-16 -44 -272)"/>
+            <ellipse cx="50" cy="-250" rx="7" ry="5" transform="rotate(12 50 -250)"/>
+            <ellipse cx="-20" cy="-224" rx="6" ry="4"/>
+            <ellipse cx="34" cy="-300" rx="8" ry="5" transform="rotate(-10 34 -300)"/>
           </g>
 
-          <!-- char on the shaded flank -->
-          <path d="M 0 -205
-                   C 26 -204 44 -196 47 -182
-                   C 49 -168 47 -156 45 -142
-                   C 43 -126 41 -110 38 -94
-                   C 35 -78 32 -62 28 -48
-                   C 25 -38 22 -31 18 -26
-                   L -18 -26
-                   C -22 -31 -25 -38 -28 -48
-                   C -32 -62 -35 -78 -38 -94
-                   C -41 -110 -43 -126 -45 -142
-                   C -47 -156 -49 -168 -47 -182
-                   C -44 -196 -26 -204 0 -205 Z" fill="url(#g-char)"/>
-
-          <!-- tray -->
-          <ellipse cx="0" cy="-16" rx="64" ry="15.5" fill="#2b3139"/>
-          <ellipse cx="0" cy="-20" rx="64" ry="15.5" fill="url(#g-plate)"/>
-          <ellipse cx="0" cy="-20" rx="49" ry="10" fill="#000" opacity="0.16"/>
-          <g>
-            <path d="M -42 -26 q 17 -8 29 0 q -14 9 -29 0 Z" fill="#9c5227"/>
-            <path d="M -23 -19 q 19 -9 32 -1 q -16 10 -32 1 Z" fill="#7e3e1b"/>
-            <path d="M 10 -25 q 16 -7 26 0 q -13 8 -26 0 Z" fill="#aa5e2d"/>
+          <!-- filling, spilling over the rim -->
+          <ellipse cx="0" cy="-330" rx="76" ry="22" fill="#cf9a5f" stroke="#6b4423" stroke-width="5"/>
+          <g stroke="#6b4423" stroke-width="4.5" stroke-linejoin="round">
+            <ellipse cx="-44" cy="-346" rx="23" ry="14" fill="#9c5a2a" transform="rotate(-18 -44 -346)"/>
+            <ellipse cx="40" cy="-348" rx="22" ry="13" fill="#7d4320" transform="rotate(18 40 -348)"/>
+            <circle cx="-62" cy="-332" r="15" fill="#e0533a"/>
+            <ellipse cx="58" cy="-330" rx="17" ry="11" fill="#8cb84f" transform="rotate(-10 58 -330)"/>
+            <ellipse cx="-6" cy="-364" rx="25" ry="15" fill="#b06a33" transform="rotate(6 -6 -364)"/>
+            <ellipse cx="20" cy="-336" rx="19" ry="12" fill="#95512a" transform="rotate(-12 20 -336)"/>
           </g>
+          <g fill="#fdf6e9" stroke="#6b4423" stroke-width="3" opacity="0.95">
+            <path d="M -30 -330 q 16 -12 32 -2 q -16 11 -32 2 Z"/>
+            <path d="M 2 -352 q 15 -11 30 -1 q -15 10 -30 1 Z"/>
+          </g>
+          <g fill="#4f9a3a">
+            <circle cx="-22" cy="-376" r="5"/>
+            <circle cx="30" cy="-366" r="4.5"/>
+            <circle cx="-50" cy="-358" r="4"/>
+          </g>
+          <path d="M -58 -350 Q -28 -372 2 -352 Q 32 -332 60 -354" fill="none"
+                stroke="#faf2e2" stroke-width="8" stroke-linecap="round" opacity="0.92"/>
+          <path d="M -50 -338 Q -22 -356 6 -340 Q 34 -324 56 -342" fill="none"
+                stroke="#f2a93b" stroke-width="5" stroke-linecap="round" opacity="0.85"/>
+
+          <!-- paper sleeve -->
+          <path d="M -63 -190 Q -42 -209 -20 -190 Q 2 -171 24 -190 Q 46 -209 63 -188
+                   C 58 -140 50 -90 44 -60 C 38 -22 14 -6 0 -6
+                   C -14 -6 -38 -22 -44 -60 C -50 -90 -58 -140 -63 -190 Z"
+                fill="url(#g-paper)" stroke="#6b4423" stroke-width="5" stroke-linejoin="round"/>
+          <path d="M -59 -142 C -30 -130 30 -130 59 -142 L 56 -116 C 28 -104 -28 -104 -56 -116 Z"
+                fill="#e0533a" opacity="0.9"/>
+          <path d="M -50 -176 C -30 -166 -10 -164 6 -168" fill="none" stroke="#cfc5b2"
+                stroke-width="3" stroke-linecap="round" opacity="0.8"/>
+
+          <!-- face -->
+          <ellipse cx="-38" cy="-72" rx="10" ry="6" fill="#f08a7a" opacity="0.5"/>
+          <ellipse cx="38" cy="-72" rx="10" ry="6" fill="#f08a7a" opacity="0.5"/>
+          <ellipse cx="-19" cy="-86" rx="6.5" ry="8.5" fill="#3a2416"/>
+          <ellipse cx="19" cy="-86" rx="6.5" ry="8.5" fill="#3a2416"/>
+          <circle cx="-21" cy="-89" r="2.4" fill="#fff"/>
+          <circle cx="17" cy="-89" r="2.4" fill="#fff"/>
+          <path d="M -11 -68 q 11 11 22 0" fill="none" stroke="#3a2416"
+                stroke-width="4" stroke-linecap="round"/>
         </g>
       </g>
 

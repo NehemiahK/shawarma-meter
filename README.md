@@ -87,7 +87,7 @@ npm run update    # take one reading now, write data/latest.json + append histor
 
 | Path | What it is |
 | --- | --- |
-| `index.html` | Page, plus the shawarma SVG: the spit on its broiler, sitting inside the dial |
+| `index.html` | Page, plus the shawarma SVG: a laffa wrap in its paper sleeve, sitting inside the dial |
 | `app.js` | Draws the dial, places the white arrow on the band, fetches, refreshes hourly |
 | `meter.js` | The scoring. Shared verbatim by the browser and the cron job |
 | `styles.css` | Styling |
