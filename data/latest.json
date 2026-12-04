@@ -1,30 +1,30 @@
 {
-  "generatedAt": "2026-12-04T11:58:48.743Z",
+  "generatedAt": "2026-12-04T12:06:52.680Z",
   "sources": {
     "blocs": "https://polymarket.com/event/which-blocs-will-support-the-next-israeli-government",
     "elections": "https://polymarket.com/event/how-many-israeli-elections-before-government-formed-20260728195012183"
   },
   "meter": {
-    "points": 7.176420333190944,
-    "unity": 0.1670226398974797,
-    "noGov": 0.09525843656557026,
-    "middle": 0.7377189235369501,
+    "points": 7.139803334758446,
+    "unity": 0.16716545532278754,
+    "noGov": 0.09576742197520308,
+    "middle": 0.7370671227020095,
     "breakdown": [
       [
         "Change bloc + Arab parties + Haredim",
-        0.4357112345151644
+        0.4360837964942283
       ],
       [
         "Change bloc + Arab parties",
-        0.14139256727894062
+        0.14194100042753313
       ],
       [
         "Other",
-        0.09739427595044853
+        0.09533988884138521
       ],
       [
         "Change bloc + Haredim",
-        0.06322084579239641
+        0.06370243693886277
       ]
     ],
     "verdict": {
@@ -33,12 +33,12 @@
       "note": "A government gets formed — it just is not a unity one."
     },
     "crossCheck": {
-      "anotherElection": 0.10860655737704918,
+      "anotherElection": 0.12320916905444126,
       "volume": 357743.83276400005
     },
     "volume": 37342.498594,
-    "liquidity": 32737.59311,
+    "liquidity": 32135.97572,
     "marketSlug": "which-blocs-will-support-the-next-israeli-government",
-    "fetchedAt": "2026-12-04T11:58:48.743Z"
+    "fetchedAt": "2026-12-04T12:06:52.680Z"
   }
 }
