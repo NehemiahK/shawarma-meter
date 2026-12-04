@@ -3,16 +3,17 @@ import { fetchMeter, FULL_SCALE, clamp } from './meter.js';
 const SVG_NS = 'http://www.w3.org/2000/svg';
 const CX = 410;
 const CY = 462;
-const R_OUT = 318;
-const R_IN = 252;
+const R_OUT = 322;
+const R_IN = 248;
+const R_MARKER = 298; // where the white arrow rides on the band
 const REFRESH_MS = 60 * 60 * 1000; // once an hour
 
 const ZONES = [
-  { from: -FULL_SCALE, to: -25, fill: '#b63a24', label: 'NEHEMIAH', sub: 'another election' },
-  { from: -25, to: -8, fill: '#8c3b26', label: '', sub: '' },
-  { from: -8, to: 8, fill: '#c47e22', label: 'NEITHER', sub: 'not unity' },
-  { from: 8, to: 25, fill: '#33795c', label: '', sub: '' },
-  { from: 25, to: FULL_SCALE, fill: '#52b489', label: 'MATT', sub: 'unity government' },
+  { from: -FULL_SCALE, to: -25, fill: '#b63a24', label: 'NEHEMIAH' },
+  { from: -25, to: -8, fill: '#8c3b26', label: '' },
+  { from: -8, to: 8, fill: '#c47e22', label: 'NEITHER' },
+  { from: 8, to: 25, fill: '#33795c', label: '' },
+  { from: 25, to: FULL_SCALE, fill: '#52b489', label: 'MATT' },
 ];
 
 const el = (id) => document.getElementById(id);
@@ -98,32 +99,23 @@ function drawDial() {
     }
   }
 
-  // zone names, laid along the band
+  // zone names, on the inner lip of the band so the arrow never sits on them
   for (const z of ZONES) {
     if (!z.label) continue;
-    const mid = (z.from + z.to) / 2;
-    const a = angleFor(mid);
-    const [x, y] = polar((R_OUT + R_IN) / 2, a);
+    const a = angleFor((z.from + z.to) / 2);
+    const [x, y] = polar(R_IN + 22, a);
     const g = node('g', { transform: 'translate(' + x + ' ' + y + ') rotate(' + (90 - a) + ')' });
     g.appendChild(node('text', {
       x: 0,
-      y: -4,
+      y: 6,
       fill: '#140f0c',
       'font-size': 19,
       'font-weight': 800,
+      'letter-spacing': 0.5,
       'font-family': 'ui-sans-serif, system-ui, sans-serif',
       'text-anchor': 'middle',
       opacity: 0.85,
     }, z.label));
-    g.appendChild(node('text', {
-      x: 0,
-      y: 15,
-      fill: '#140f0c',
-      'font-size': 11.5,
-      'font-family': 'ui-sans-serif, system-ui, sans-serif',
-      'text-anchor': 'middle',
-      opacity: 0.65,
-    }, z.sub));
     dial.appendChild(g);
   }
 }
@@ -134,9 +126,11 @@ const money = (v) => '$' + Math.round(v).toLocaleString();
 function render(m, meta) {
   document.body.classList.remove('loading');
 
-  el('needle').setAttribute(
+  const ang = angleFor(m.points);
+  const [mx, my] = polar(R_MARKER, ang);
+  el('marker').setAttribute(
     'transform',
-    'translate(' + CX + ' ' + CY + ') rotate(' + (90 - angleFor(m.points)).toFixed(2) + ')',
+    'translate(' + mx.toFixed(1) + ' ' + my.toFixed(1) + ') rotate(' + (90 - ang).toFixed(2) + ')',
   );
 
   const v = m.verdict;
@@ -145,7 +139,7 @@ function render(m, meta) {
   name.className = 'verdict-name ' + v.side;
   el('verdict-note').textContent = v.note;
   el('reading').textContent =
-    'needle ' + (m.points >= 0 ? '+' : '') + m.points.toFixed(1) +
+    'arrow ' + (m.points >= 0 ? '+' : '') + m.points.toFixed(1) +
     ' pts · unity ' + pct(m.unity) + ' − another election ' + pct(m.noGov);
 
   el('pct-n').textContent = pct(m.noGov);
@@ -158,7 +152,7 @@ function render(m, meta) {
 
   el('gauge').setAttribute(
     'aria-label',
-    'Shawarma-meter reads ' + m.points.toFixed(1) + ' points: ' + v.name + '. ' + v.note +
+    'Shawarma-meter arrow reads ' + m.points.toFixed(1) + ' points: ' + v.name + '. ' + v.note +
       ' Unity government ' + pct(m.unity) + ', no government and another election ' + pct(m.noGov) +
       ', an ordinary government ' + pct(m.middle) + '.',
   );

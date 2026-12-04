@@ -159,11 +159,11 @@ footer a:hover { text-decoration: underline; }
 .dot.stale { background: var(--amber); box-shadow: 0 0 0 3px rgba(240, 163, 60, 0.18); }
 .dot.dead { background: var(--paprika); box-shadow: 0 0 0 3px rgba(224, 83, 58, 0.18); }
 
-#needle { transition: transform 1.3s cubic-bezier(0.34, 1.3, 0.5, 1); transform-box: view-box; }
-.loading #needle { transition: none; }
+#marker { transition: transform 0.5s ease-out; }
+.loading #marker { transition: none; opacity: 0; }
 
 @media (prefers-reduced-motion: reduce) {
-  #needle, .stack span { transition: none; }
+  #marker, .stack span { transition: none; }
 }
 
 @media (max-width: 560px) {

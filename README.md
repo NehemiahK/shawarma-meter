@@ -1,6 +1,6 @@
 # The Shawarma-Meter
 
-A gauge with a shawarma for a needle. It points **left to Nehemiah** if the market thinks Israel
+A gauge with a shawarma on the spit in the middle and a white arrow riding the dial. It points **left to Nehemiah** if the market thinks Israel
 is heading for another election, **right to Matt** if it thinks a unity government forms, and
 **sits in the middle** if a government forms that just isn't a unity one.
 
@@ -18,17 +18,17 @@ because its outcomes line up exactly with the three zones. Per Polymarket's own 
 | **No government formed** — "if it is dissolved and a new election is called before a government is approved" | Nehemiah |
 | Change bloc + Haredim / + Arab parties / + both / Other | Neither — a government, not a unity one |
 
-The needle is a simple difference:
+The arrow is a simple difference:
 
 ```
-needle = (P(unity) - P(no government)) x 100,  clamped to +/- 50 points
+arrow = (P(unity) - P(no government)) x 100,  clamped to +/- 50 points
 ```
 
 Those are mid prices from a multi-outcome market, so they don't sum to exactly 1 (bid/ask spread).
 `meter.js` rescales all six outcomes to sum to 1 before anything is compared.
 
-A **dead-centre needle is the normal reading**, not a failure: the market's base case is that
-*some* government forms. The needle tells you which pole it's leaning toward; the three tiles
+A **dead-centre arrow is the normal reading**, not a failure: the market's base case is that
+*some* government forms. The arrow tells you which pole it's leaning toward; the three tiles
 underneath give you the actual probabilities.
 
 As a sanity check the page also shows P(2 or more elections) from
@@ -87,8 +87,8 @@ npm run update    # take one reading now, write data/latest.json + append histor
 
 | Path | What it is |
 | --- | --- |
-| `index.html` | Page, and all the shawarma SVG — the spit emblem and the wrap that serves as the needle |
-| `app.js` | Draws the dial, fetches, renders, refreshes hourly |
+| `index.html` | Page, plus the shawarma SVG: the spit on its broiler, sitting inside the dial |
+| `app.js` | Draws the dial, places the white arrow on the band, fetches, refreshes hourly |
 | `meter.js` | The scoring. Shared verbatim by the browser and the cron job |
 | `styles.css` | Styling |
 | `scripts/update-data.mjs` | Hourly job: one reading to `data/` |
@@ -99,7 +99,7 @@ npm run update    # take one reading now, write data/latest.json + append histor
 ## When the markets resolve
 
 Both markets close once the 26th Knesset holds its vote of confidence (or by the end of 2027).
-After that the needle freezes on the final prices — at which point the meter has answered the
+After that the arrow freezes on the final prices — at which point the meter has answered the
 question and you can argue about who was right.
 
 Not advice, financial or culinary.
