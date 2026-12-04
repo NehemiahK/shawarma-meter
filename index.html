@@ -1,0 +1,174 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>The Shawarma-Meter</title>
+<meta name="description" content="Nehemiah vs Matt: a shawarma gauge for the next Israeli government, priced off Polymarket.">
+<link rel="stylesheet" href="styles.css">
+<link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'><text y='.9em' font-size='90'>🌯</text></svg>">
+</head>
+<body class="loading">
+<div class="wrap">
+
+  <header>
+    <h1>The Shawarma-Meter</h1>
+    <p class="sub">Which way does the next Israeli government point?</p>
+  </header>
+
+  <div class="card">
+    <svg id="gauge" viewBox="0 0 820 508" role="img" aria-labelledby="gauge-title">
+      <title id="gauge-title">Shawarma-meter gauge</title>
+      <defs>
+        <linearGradient id="g-meat" x1="0" y1="0" x2="1" y2="0">
+          <stop offset="0%" stop-color="#6b3317"/>
+          <stop offset="28%" stop-color="#a8552a"/>
+          <stop offset="55%" stop-color="#c9793f"/>
+          <stop offset="80%" stop-color="#8f4621"/>
+          <stop offset="100%" stop-color="#5a2a12"/>
+        </linearGradient>
+        <linearGradient id="g-bread" x1="0" y1="0" x2="1" y2="0">
+          <stop offset="0%" stop-color="#c79a62"/>
+          <stop offset="40%" stop-color="#eccb9a"/>
+          <stop offset="70%" stop-color="#dcb482"/>
+          <stop offset="100%" stop-color="#b98c57"/>
+        </linearGradient>
+        <linearGradient id="g-paper" x1="0" y1="0" x2="1" y2="0">
+          <stop offset="0%" stop-color="#cfc6b6"/>
+          <stop offset="35%" stop-color="#f6f1e6"/>
+          <stop offset="72%" stop-color="#e6ded0"/>
+          <stop offset="100%" stop-color="#bdb3a2"/>
+        </linearGradient>
+        <linearGradient id="g-rod" x1="0" y1="0" x2="1" y2="0">
+          <stop offset="0%" stop-color="#5d6570"/>
+          <stop offset="45%" stop-color="#c3cdd8"/>
+          <stop offset="100%" stop-color="#4e565f"/>
+        </linearGradient>
+        <linearGradient id="g-element" x1="0" y1="0" x2="0" y2="1">
+          <stop offset="0%" stop-color="#ffb545"/>
+          <stop offset="50%" stop-color="#e2502a"/>
+          <stop offset="100%" stop-color="#8d2a16"/>
+        </linearGradient>
+        <radialGradient id="g-hub" cx="0.35" cy="0.3" r="0.8">
+          <stop offset="0%" stop-color="#4a3a2c"/>
+          <stop offset="100%" stop-color="#1b130d"/>
+        </radialGradient>
+        <filter id="f-drop" x="-60%" y="-60%" width="220%" height="220%">
+          <feDropShadow dx="0" dy="9" stdDeviation="11" flood-color="#000" flood-opacity="0.55"/>
+        </filter>
+        <filter id="f-glow" x="-80%" y="-80%" width="260%" height="260%">
+          <feGaussianBlur stdDeviation="9" result="b"/>
+          <feMerge><feMergeNode in="b"/><feMergeNode in="SourceGraphic"/></feMerge>
+        </filter>
+        <clipPath id="clip-wrap">
+          <path d="M -27 -6 Q -36 -130 -7 -249 Q 0 -259 7 -249 Q 36 -130 27 -6 Z"/>
+        </clipPath>
+      </defs>
+
+      <!-- the shawarma spit: the emblem crowning the dial -->
+      <g id="spit" transform="translate(410 4) scale(0.88)" filter="url(#f-drop)">
+        <rect x="74" y="16" width="19" height="104" rx="9" fill="url(#g-element)" opacity="0.92"/>
+        <rect x="74" y="16" width="19" height="104" rx="9" fill="url(#g-element)" opacity="0.5" filter="url(#f-glow)"/>
+        <rect x="-3.5" y="2" width="7" height="132" rx="3.5" fill="url(#g-rod)"/>
+        <ellipse cx="0" cy="12" rx="13" ry="9" fill="#d8402c"/>
+        <ellipse cx="0" cy="22" rx="17" ry="7" fill="#efe6d6" opacity="0.9"/>
+        <path d="M -33 26 C -37 62 -29 98 -16 128 L 16 128 C 29 98 37 62 33 26 Z" fill="url(#g-meat)"/>
+        <path d="M -33 26 C -37 62 -29 98 -16 128 L 16 128 C 29 98 37 62 33 26 Z" fill="none" stroke="#3f1c0b" stroke-width="1.6" opacity="0.65"/>
+        <g stroke="#4a210d" stroke-width="1.5" fill="none" opacity="0.5">
+          <path d="M -31 48 Q 0 58 31 48"/>
+          <path d="M -28 72 Q 0 82 28 72"/>
+          <path d="M -24 96 Q 0 106 24 96"/>
+          <path d="M -20 116 Q 0 126 20 116"/>
+        </g>
+        <path d="M -33 26 C -22 34 -16 64 -15 126 L -16 128 C -29 98 -37 62 -33 26 Z" fill="#fff" opacity="0.08"/>
+        <ellipse cx="0" cy="131" rx="9" ry="4" fill="#3f1c0b" opacity="0.85"/>
+      </g>
+
+      <!-- dial: arcs, ticks and labels are drawn by app.js -->
+      <g id="dial"></g>
+
+      <!-- the needle: a shawarma wrap, point outward -->
+      <g id="needle" transform="translate(410 462) rotate(0)">
+        <g filter="url(#f-drop)" transform="scale(0.9)">
+          <path d="M -27 -6 Q -36 -130 -7 -249 Q 0 -259 7 -249 Q 36 -130 27 -6 Z" fill="url(#g-bread)"/>
+          <g clip-path="url(#clip-wrap)">
+            <path d="M -30 -10 Q -8 -26 4 -58 Q 14 -84 10 -120 L 30 -120 L 30 -10 Z" fill="#000" opacity="0.1"/>
+            <!-- filling spilling out of the open end, down by the hub -->
+            <g>
+              <path d="M -20 -30 q 9 -16 22 -8 q 13 8 6 22 q -9 15 -22 7 q -12 -8 -6 -21 Z" fill="#7a3a18"/>
+              <path d="M -4 -74 q 11 -13 22 -3 q 10 10 0 21 q -12 12 -22 2 q -9 -10 0 -20 Z" fill="#8f4621"/>
+              <path d="M -22 -92 q 10 -11 20 -2 q 9 9 -1 19 q -11 10 -19 1 q -8 -9 0 -18 Z" fill="#6b3317"/>
+              <circle cx="14" cy="-44" r="10" fill="#cf3a26"/>
+              <circle cx="14" cy="-44" r="6" fill="#e85740" opacity="0.29"/>
+              <circle cx="-16" cy="-58" r="8.5" fill="#d8402c"/>
+              <ellipse cx="2" cy="-104" rx="13" ry="6" fill="#f0e7da" opacity="0.95"/>
+              <ellipse cx="-10" cy="-20" rx="12" ry="5.5" fill="#f3ecdf" opacity="0.9"/>
+              <path d="M -24 -66 q 12 10 26 4" stroke="#5a9e3a" stroke-width="4" fill="none" stroke-linecap="round"/>
+              <path d="M -6 -118 q 14 7 24 1" stroke="#6ab043" stroke-width="3.5" fill="none" stroke-linecap="round"/>
+              <path d="M -26 -40 q 14 -6 28 2" stroke="#f6edda" stroke-width="3" fill="none" stroke-linecap="round" opacity="0.85"/>
+            </g>
+          </g>
+          <!-- paper sleeve over the pointed outer end -->
+          <path d="M -33 -120 Q -34 -176 -8 -248 Q 0 -258 8 -248 Q 34 -176 33 -120 Q 0 -134 -33 -120 Z" fill="url(#g-paper)"/>
+          <path d="M -33 -120 Q -34 -176 -8 -248 Q 0 -258 8 -248 Q 34 -176 33 -120 Q 0 -134 -33 -120 Z" fill="none" stroke="#9c9383" stroke-width="1.4" opacity="0.7"/>
+          <path d="M -20 -134 Q -22 -182 -4 -244" stroke="#b3a894" stroke-width="1.6" fill="none" opacity="0.8"/>
+          <path d="M 16 -131 Q 22 -180 5 -243" stroke="#b3a894" stroke-width="1.6" fill="none" opacity="0.6"/>
+          <path d="M -29 -150 Q 0 -163 29 -150" stroke="#cf3a26" stroke-width="3" fill="none" opacity="0.75"/>
+          <path d="M -27 -6 Q -36 -130 -7 -249 Q 0 -259 7 -249 Q 36 -130 27 -6 Z" fill="none" stroke="#8d6539" stroke-width="1.6" opacity="0.75"/>
+          <ellipse cx="0" cy="-6" rx="27" ry="8.5" fill="#c08f58"/>
+          <ellipse cx="0" cy="-8" rx="27" ry="8.5" fill="#e6c08b"/>
+        </g>
+        <circle r="31" fill="url(#g-hub)" stroke="#5a442f" stroke-width="2.5"/>
+        <circle r="18" fill="none" stroke="#7a5c3e" stroke-width="2" opacity="0.8"/>
+        <circle r="5.5" fill="#f0a33c"/>
+      </g>
+    </svg>
+
+    <div class="verdict">
+      <div id="verdict-name" class="verdict-name middle">Reading the spit…</div>
+      <div id="verdict-note" class="verdict-note">Fetching Polymarket prices.</div>
+      <div id="reading" class="reading">needle —</div>
+    </div>
+
+    <div class="tiles">
+      <div class="tile nehemiah">
+        <div class="who">Nehemiah</div>
+        <div class="pct" id="pct-n">—</div>
+        <div class="what">Another election: no government out of this Knesset</div>
+      </div>
+      <div class="tile middle">
+        <div class="who">Neither</div>
+        <div class="pct" id="pct-m">—</div>
+        <div class="what">A government forms, but not a unity one</div>
+      </div>
+      <div class="tile matt">
+        <div class="who">Matt</div>
+        <div class="pct" id="pct-t">—</div>
+        <div class="what">Unity: Netanyahu bloc <em>and</em> change bloc</div>
+      </div>
+    </div>
+
+    <div class="stack" aria-hidden="true">
+      <span class="s-n" id="bar-n" style="width:33%"></span>
+      <span class="s-m" id="bar-m" style="width:34%"></span>
+      <span class="s-t" id="bar-t" style="width:33%"></span>
+    </div>
+
+    <h2>What's under the needle</h2>
+    <div class="rows" id="rows"></div>
+
+    <h2>Needle, past readings</h2>
+    <div class="spark" id="spark"><div class="spark-note">No history yet — it fills in one reading per hour.</div></div>
+  </div>
+
+  <footer>
+    <div class="status"><span class="dot" id="dot"></span><span id="updated">loading…</span></div><br>
+    Priced off Polymarket's
+    <a id="src-link" href="https://polymarket.com/event/which-blocs-will-support-the-next-israeli-government" target="_blank" rel="noopener">Which blocs will support the next Israeli government?</a><br>
+    Refreshes hourly. Not advice, financial or culinary.
+  </footer>
+
+</div>
+<script type="module" src="app.js"></script>
+</body>
+</html>

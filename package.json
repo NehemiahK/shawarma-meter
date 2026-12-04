@@ -1,0 +1,11 @@
+{
+  "name": "shawarma-meter",
+  "version": "1.0.0",
+  "private": true,
+  "type": "module",
+  "description": "Nehemiah vs Matt: a shawarma-spit gauge for the next Israeli government, priced off Polymarket.",
+  "scripts": {
+    "update": "node scripts/update-data.mjs",
+    "serve": "python3 -m http.server 8787"
+  }
+}
