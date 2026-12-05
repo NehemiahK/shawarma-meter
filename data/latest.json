@@ -1,30 +1,30 @@
 {
-  "generatedAt": "2026-12-05T02:44:38.750Z",
+  "generatedAt": "2026-12-05T11:25:30.329Z",
   "sources": {
     "blocs": "https://polymarket.com/event/which-blocs-will-support-the-next-israeli-government",
     "elections": "https://polymarket.com/event/how-many-israeli-elections-before-government-formed-20260728195012183"
   },
   "meter": {
-    "points": 11.057225994180408,
-    "unity": 0.1799224054316198,
-    "noGov": 0.06935014548981572,
-    "middle": 0.7507274490785645,
+    "points": 9.906817067189799,
+    "unity": 0.1741049534085336,
+    "noGov": 0.07503678273663561,
+    "middle": 0.7508582638548308,
     "breakdown": [
       [
         "Change bloc + Arab parties + Haredim",
-        0.4413191076624637
+        0.44139283962726833
       ],
       [
         "Change bloc + Arab parties",
-        0.18622696411251213
+        0.18783717508582642
       ],
       [
         "Other",
-        0.11154219204655676
+        0.10985777341834234
       ],
       [
         "Change bloc + Haredim",
-        0.011639185257032008
+        0.011770475723393823
       ]
     ],
     "verdict": {
@@ -33,12 +33,12 @@
       "note": "The two big blocs are being priced into the same room."
     },
     "crossCheck": {
-      "anotherElection": 0.09414758269720101,
-      "volume": 357777.732764
+      "anotherElection": 0.08542713567839195,
+      "volume": 357910.584583
     },
     "volume": 37541.764589,
-    "liquidity": 51067.71189,
+    "liquidity": 51894.10322,
     "marketSlug": "which-blocs-will-support-the-next-israeli-government",
-    "fetchedAt": "2026-12-05T02:44:38.750Z"
+    "fetchedAt": "2026-12-05T11:25:30.329Z"
   }
 }
