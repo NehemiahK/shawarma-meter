@@ -1,5 +1,5 @@
 {
-  "generatedAt": "2026-12-18T00:06:59.942Z",
+  "generatedAt": "2026-12-18T06:07:44.537Z",
   "sources": {
     "blocs": "https://polymarket.com/event/which-blocs-will-support-the-next-israeli-government",
     "elections": "https://polymarket.com/event/how-many-israeli-elections-before-government-formed-20260728195012183"
@@ -39,6 +39,6 @@
     "volume": 79781.357236,
     "liquidity": 0,
     "marketSlug": "which-blocs-will-support-the-next-israeli-government",
-    "fetchedAt": "2026-12-18T00:06:59.942Z"
+    "fetchedAt": "2026-12-18T06:07:44.537Z"
   }
 }
